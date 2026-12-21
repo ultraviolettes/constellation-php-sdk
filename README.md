@@ -25,7 +25,7 @@ Constellation app, without a token: change both together. -->
 ```text
 Install Constellation in this Laravel app.
 
-Constellation writes a monthly maintenance report for the apps I maintain. Its package, ultraviolettes/constellation-for-laravel, sends a small health snapshot (versions, queues, failed jobs, scheduled tasks, backups) every 15 minutes from the Laravel scheduler. Full docs: https://github.com/ultraviolettes/constellation-for-laravel
+Constellation writes a monthly maintenance report for the apps I maintain. Its package, ultraviolettes/constellation-for-laravel, sends a small health snapshot (versions, queues, failed jobs, scheduled tasks, backups) every 15 minutes from the Laravel scheduler. Full docs: https://github.com/ultraviolettes/constellation-php-sdk
 
 1. Check that the app runs Laravel 12 (PHP 8.2+) or Laravel 13 (PHP 8.3+). If it doesn't, stop and tell me.
 
