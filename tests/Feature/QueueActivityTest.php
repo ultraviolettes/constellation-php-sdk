@@ -35,9 +35,21 @@ function stallAt(int $offsetSeconds = 0): CarbonImmutable
     return CarbonImmutable::parse(STALL_AT)->addSeconds($offsetSeconds);
 }
 
+/**
+ * Read at STALL_AT, the date `fireQueued()` and `fireProcessing()` freeze the
+ * listeners' writes at: those entries expire QueueActivity::TTL (90 days)
+ * after it. Read at the real date, they had all expired from 2026-11-19 on.
+ */
 function activityStored(string $connection, string $queue, string $kind): mixed
 {
-    return cursorStore()->get(app(QueueActivity::class)->key($connection, $queue, $kind));
+    $previous = CarbonImmutable::getTestNow();
+    CarbonImmutable::setTestNow(stallAt());
+
+    try {
+        return cursorStore()->get(app(QueueActivity::class)->key($connection, $queue, $kind));
+    } finally {
+        CarbonImmutable::setTestNow($previous);
+    }
 }
 
 function storeActivity(string $connection, string $queue, ?int $queued, ?int $started): void
